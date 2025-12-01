@@ -1,0 +1,93 @@
+.container-pagamento {
+    max-width: 1000px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+}
+
+.form-pagamento,
+.resumo-pagamento {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.botoes {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-voltar {
+    flex: 1;
+    padding: 15px;
+    background: #f0f0f0;
+    color: #666;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-pagar {
+    flex: 2;
+    padding: 15px;
+    background: #f7b900;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.item-resumo {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.total-final {
+    font-size: 22px;
+    font-weight: bold;
+    color: #b12704;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+}
+
+.alert-success {
+    background: #d1fae5;
+    color: #059669;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #a7f3d0;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .container-pagamento {
+        grid-template-columns: 1fr;
+    }
+}

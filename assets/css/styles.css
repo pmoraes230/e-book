@@ -1,0 +1,291 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: Arial, sans-serif; 
+    background: #f5f5f5; 
+}
+
+header { 
+    background: #4a148c; 
+    color: white; 
+    padding: 15px 40px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+header h1 a { color: white; text-decoration: none; font-size: 28px; font-weight: bold; }
+
+nav a { 
+    color: white; 
+    text-decoration: none; 
+    margin-left: 20px; 
+    font-size: 16px; 
+}
+
+nav a:hover { text-decoration: underline; }
+
+.banner { 
+    background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1500&q=80') no-repeat center/cover; 
+    height: 320px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: white; 
+    text-shadow: 1px 1px 5px black; 
+    font-size: 36px; 
+    font-weight: bold; 
+}
+
+.search-box { 
+    margin: 25px auto; 
+    width: 60%; 
+    display: flex; 
+    background: white; 
+    padding: 12px; 
+    border-radius: 50px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+}
+
+.search-box form { width: 100%; display: flex; }
+
+.search-box input { 
+    flex: 1; 
+    border: none; 
+    outline: none; 
+    padding: 10px; 
+    font-size: 18px; 
+}
+
+.search-box button { 
+    background: #4a148c; 
+    border: none; 
+    color: white; 
+    padding: 12px 25px; 
+    border-radius: 50px; 
+    font-size: 16px; 
+    cursor: pointer; 
+    margin-left: 10px; 
+}
+
+.search-box button:hover { background: #6a1b9a; }
+
+.categories, .books-section { 
+    width: 90%; 
+    margin: 40px auto; 
+}
+
+.categories h2, .books-section h2 { 
+    font-size: 26px; 
+    margin-bottom: 20px; 
+    color: #333; 
+}
+
+.category-list { 
+    display: flex; 
+    gap: 20px; 
+    overflow-x: auto; 
+    padding-bottom: 10px; 
+}
+
+.category { 
+    background: white; 
+    padding: 30px; 
+    min-width: 180px; 
+    text-align: center; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+    font-size: 18px; 
+    cursor: pointer; 
+    text-decoration: none; 
+    color: #333; 
+    white-space: nowrap; 
+}
+
+.category:hover { background: #e1bee7; }
+
+.book-list { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    gap: 25px; 
+}
+
+.book { 
+    background: white; 
+    border-radius: 10px; 
+    padding: 15px; 
+    text-align: center; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+    transition: transform 0.3s; 
+}
+
+.book:hover { transform: translateY(-5px); }
+
+.book img { 
+    width: 100%; 
+    height: 240px; 
+    object-fit: cover; 
+    border-radius: 10px; 
+}
+
+.book h3 { 
+    margin: 10px 0 5px 0; 
+    font-size: 16px; 
+    color: #333; 
+}
+
+.book .autor { 
+    font-size: 14px; 
+    color: #666; 
+    margin-bottom: 10px; 
+}
+
+.book .preco { 
+    font-size: 18px; 
+    font-weight: bold; 
+    color: #4a148c; 
+    margin-bottom: 10px; 
+}
+
+.btn-adicionar { 
+    width: 100%; 
+    padding: 10px; 
+    background: #4a148c; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-weight: bold; 
+}
+
+.btn-adicionar:hover { background: #6a1b9a; }
+
+/* ✅ CARRINHO MODAL - OCULTO POR PADRÃO */
+#carrinhoModal {
+    position: fixed;
+    top: 0;
+    right: -500px;
+    width: 420px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+    z-index: 1000;
+    transition: right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow-y: auto;
+    display: block; /* ✅ VISÍVEL MAS FORA DA TELA */
+}
+
+#carrinhoModal.active {
+    right: 0; /* ✅ SLIDE DA DIREITA */
+}
+
+#carrinhoOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#carrinhoOverlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ✅ ESTILOS DO MODAL */
+.cabecalho {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #4a148c, #7b1fa2);
+    color: white;
+}
+
+.cabecalho h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.fechar-carrinho {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.fechar-carrinho:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+#carrinhoLista {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+    display: none;
+}
+
+#carrinhoVazio {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+    display: block;
+}
+
+#carrinhoVazio img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+#carrinhoVazio h4 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.btn-continuar {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #4a148c, #7b1fa2);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-continuar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74,20,140,0.3);
+}
+
+#btnAbrirCarrinho {
+    background-color: #7116e0;
+    margin: auto 1rem;
+    color: #ddd;
+    border: 1px solid #ddd;
+}
+
+footer { 
+    background: #4a148c; 
+    color: white; 
+    padding: 20px; 
+    text-align: center; 
+    margin-top: 40px; 
+}
